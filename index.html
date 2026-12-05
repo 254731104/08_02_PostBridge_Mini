@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>POST BRIDGE Mini — One draft, ready for every platform</title>
+<meta name="description" content="Adapt one draft into platform-ready text for X, Instagram, LinkedIn, Facebook, Threads, Bluesky, Mastodon and TikTok. Character limits, link handling and first-comment output in one pass.">
+<link rel="canonical" href="https://postbridge-mini.pages.dev/">
+<meta property="og:title" content="POST BRIDGE Mini — One draft, ready for every platform">
+<meta property="og:description" content="Cross-post preflight and text adaptation for 8 social platforms. No login, no storage, no fake publishing claims.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://postbridge-mini.pages.dev/">
+<link rel="stylesheet" href="/css/main.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"POST BRIDGE Mini","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Cross-post preflight and per-platform text adaptation tool.","url":"https://postbridge-mini.pages.dev/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+</head>
+<body>
+<header class="site-header"><div class="container nav">
+  <a class="brand" href="/"><span class="brand-mark">PB</span> POST BRIDGE Mini</a>
+  <nav class="nav-links">
+    <a href="/app">Open tool</a><a href="/docs">API docs</a>
+    <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">◐</button>
+    <a class="btn btn-primary btn-sm nav-cta" href="/app">Try free</a>
+  </nav>
+</div></header>
+
+<main>
+<section class="hero"><div class="container">
+  <div class="eyebrow" style="color:rgba(255,255,255,.8)">Cross-post preflight</div>
+  <h1>One draft. Eight platforms.<br>Zero surprises.</h1>
+  <p>Write once, then see exactly what each platform will accept. POST BRIDGE Mini rewrites for real character limits, moves links where they belong, and flags problems before you publish.</p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="/app">Open the adapter</a>
+    <a class="btn btn-outline" href="/docs">Read the API</a>
+  </div>
+  <div class="hero-note">No sign-up. No content stored. No claim that we publish for you.</div>
+  <div class="platform-row">
+    <span class="chip">X</span><span class="chip">Instagram</span><span class="chip">LinkedIn</span><span class="chip">Facebook</span>
+    <span class="chip">Threads</span><span class="chip">Bluesky</span><span class="chip">Mastodon</span><span class="chip">TikTok</span>
+  </div>
+</div></section>
+
+<section class="section"><div class="container">
+  <div class="grid grid-3">
+    <div class="card"><div class="card-icon">1</div><h3>Adapt, don't guess</h3><p>X counts a URL as 23 characters. Instagram drops links in captions. TikTok needs the link in a comment. The engine applies those rules for you.</p></div>
+    <div class="card"><div class="card-icon">2</div><h3>See every failure first</h3><p>Each platform gets a ready-to-paste version with a clear status: ready, warning, or error — plus the exact number of characters to cut.</p></div>
+    <div class="card"><div class="card-icon">3</div><h3>Built for agents too</h3><p>The same engine is exposed as a REST endpoint and a tool manifest, so your AI assistant can adapt posts before calling a publishing API.</p></div>
+  </div>
+</div></section>
+
+<section class="section-sm" style="background:var(--surface)"><div class="container">
+  <h2>Three steps</h2>
+  <div class="grid grid-3" style="margin-top:24px">
+    <div class="step"><div class="step-num">1</div><div><h3>Draft once</h3><p>Paste a caption and pick the platforms you care about.</p></div></div>
+    <div class="step"><div class="step-num">2</div><div><h3>Adapt</h3><p>Get per-platform text, link placement, hashtag counts and media rules.</p></div></div>
+    <div class="step"><div class="step-num">3</div><div><h3>Publish or hand off</h3><p>Copy each result, or download the JSON queue for your own publishing stack.</p></div></div>
+  </div>
+</div></section>
+
+<section class="section"><div class="container center">
+  <h2>Honest about what it is</h2>
+  <p style="max-width:44rem;margin:0 auto">POST BRIDGE Mini is a validation-stage tool. It does not connect accounts, schedule posts or publish on your behalf. It makes sure the text you publish is already correct for each platform — which is the part that fails most often.</p>
+  <div class="hero-actions" style="justify-content:center"><a class="btn btn-primary" href="/app">Open the adapter</a></div>
+</div></section>
+</main>
+
+<footer class="site-footer"><div class="container footer-inner">
+  <span>POST BRIDGE Mini · Independent validation project</span>
+  <span><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/docs">Docs</a></span>
+</div></footer>
+<script>document.addEventListener('DOMContentLoaded',()=>{const t=localStorage.getItem('pb-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);document.getElementById('themeToggle').onclick=()=>{const n=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);localStorage.setItem('pb-theme',n)};});</script>
+</body>
+</html>

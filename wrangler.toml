@@ -1,0 +1,7 @@
+name = "postbridge-mini"
+compatibility_date = "2026-12-05"
+compatibility_flags = ["nodejs_compat"]
+pages_build_output_dir = "."
+
+# Direct-upload Cloudflare Pages project. No KV, no secrets, no env vars.
+# Account ID: b149672d98dcf7f176a283bf30ced352

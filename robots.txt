@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://postbridge-mini.pages.dev/sitemap.xml

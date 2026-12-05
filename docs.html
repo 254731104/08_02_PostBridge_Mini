@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API docs — POST BRIDGE Mini</title>
+<meta name="description" content="REST API and agent tool manifest for POST BRIDGE Mini.">
+<link rel="canonical" href="https://postbridge-mini.pages.dev/docs">
+<link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+<header class="site-header"><div class="container nav">
+  <a class="brand" href="/"><span class="brand-mark">PB</span> POST BRIDGE Mini</a>
+  <nav class="nav-links"><a href="/">Home</a><a href="/app">Adapter</a><button class="theme-btn" id="themeToggle" aria-label="Toggle theme">◐</button></nav>
+</div></header>
+<main class="container section-sm doc">
+  <h1>API &amp; agent tools</h1>
+  <p>Four public endpoints. No key, no account, no rate limit promise — this is a validation-stage service. All responses are JSON and allow cross-origin requests.</p>
+
+  <h2>Endpoints</h2>
+  <table><thead><tr><th>Method</th><th>Path</th><th>Purpose</th></tr></thead><tbody>
+    <tr><td>GET</td><td><code>/api/health</code></td><td>Service status and engine version</td></tr>
+    <tr><td>GET</td><td><code>/api/platforms</code></td><td>Platform ids, limits, link policy, media rules</td></tr>
+    <tr><td>POST</td><td><code>/api/adapt</code></td><td>Adapt a draft into per-platform results</td></tr>
+    <tr><td>GET</td><td><code>/api/mcp/tools</code></td><td>Tool manifest for AI agents</td></tr>
+  </tbody></table>
+
+  <h2>Adapt a post</h2>
+  <pre><code>curl -X POST https://postbridge-mini.pages.dev/api/adapt \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "text": "Launch day is here. Details: https://example.com/launch",
+    "platforms": ["x", "instagram", "linkedin"],
+    "overrides": { "linkedin": "We shipped it. Here is what changed." }
+  }'</code></pre>
+  <p>Each result contains <code>platform</code>, <code>name</code>, <code>text</code>, <code>length</code>, <code>limit</code>, <code>status</code>, <code>issues</code>, <code>firstComment</code>, <code>mediaRule</code> and <code>adapted</code>. Status is <code>ok</code>, <code>warning</code> or <code>error</code>.</p>
+
+  <h2>Rules applied</h2>
+  <ul>
+    <li>X counts each URL as 23 characters and moves links to a first comment.</li>
+    <li>Instagram and TikTok strip links from the caption and return them as <code>firstComment</code>.</li>
+    <li>LinkedIn, Facebook, Threads, Bluesky and Mastodon keep links inline.</li>
+    <li>Over-limit text is shortened at a word boundary and marked <code>error</code>.</li>
+    <li>Hashtags above the recommended count produce a <code>warning</code>, never an automatic rewrite.</li>
+  </ul>
+
+  <h2>Agent tool manifest</h2>
+  <p><code>GET /api/mcp/tools</code> returns <code>adapt_post</code>, <code>list_platforms</code> and <code>check_text</code> with JSON Schema input definitions. The manifest is descriptive: it tells an agent how to call the HTTP endpoints above; it is not a hosted Model Context Protocol transport.</p>
+
+  <h2>Limits</h2>
+  <p>Text and overrides are capped at 10,000 characters. Select 1–8 platforms. Invalid input returns <code>{"success":false,"error":{"code":"…","message":"…"}}</code> with HTTP 400.</p>
+</main>
+<footer class="site-footer"><div class="container footer-inner">
+  <span>POST BRIDGE Mini · Independent validation project</span>
+  <span><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/">Home</a></span>
+</div></footer>
+<script>document.addEventListener('DOMContentLoaded',()=>{const t=localStorage.getItem('pb-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);document.getElementById('themeToggle').onclick=()=>{const n=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);localStorage.setItem('pb-theme',n)};});</script>
+</body>
+</html>

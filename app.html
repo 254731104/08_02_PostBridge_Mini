@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adapter — POST BRIDGE Mini</title>
+<meta name="description" content="Write once and adapt for eight social platforms with per-platform validation.">
+<link rel="canonical" href="https://postbridge-mini.pages.dev/app">
+<link rel="stylesheet" href="/css/main.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"POST BRIDGE Mini Adapter","applicationCategory":"BusinessApplication","url":"https://postbridge-mini.pages.dev/app","operatingSystem":"Web"}
+</script>
+</head>
+<body>
+<header class="site-header"><div class="container nav">
+  <a class="brand" href="/"><span class="brand-mark">PB</span> POST BRIDGE Mini</a>
+  <nav class="nav-links">
+    <a href="/">Home</a><a href="/docs">API docs</a>
+    <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">◐</button>
+  </nav>
+</div></header>
+
+<main class="container section-sm">
+  <h1>Adapter</h1>
+  <p>One draft in. Eight platform-ready versions out. Nothing is stored or sent anywhere except this request.</p>
+  <div class="editor-layout" style="margin-top:24px">
+    <section class="card">
+      <h3>Your draft</h3>
+      <div class="field">
+        <label for="draft">Text</label>
+        <textarea id="draft" rows="9" placeholder="Write the message you want to publish everywhere…">We just shipped a faster way to prepare launch posts. Same idea, eight platforms, no copy-paste mistakes. Read the details here: https://example.com/launch</textarea>
+        <div class="counter" id="draftCount">0 characters</div>
+        <div class="field-hint">URLs are detected automatically. For X, Instagram and TikTok they move to a first comment.</div>
+      </div>
+      <div class="field">
+        <label>Target platforms</label>
+        <div class="platform-grid" id="platformGrid"></div>
+      </div>
+      <div class="overrides" id="overrides"></div>
+      <div class="editor-actions">
+        <button class="btn btn-primary" id="adaptBtn">Adapt now</button>
+        <button class="btn btn-outline" id="clearBtn">Clear</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="results-head"><h3 style="margin:0">Results</h3><span class="result-meta" id="resultCount">0 platforms</span></div>
+      <div class="mode-note" id="modeNote" style="display:none">Offline mode: the local rule engine produced these results. The API is currently unreachable.</div>
+      <div id="results"><div class="empty-state">Results will appear here.</div></div>
+      <div class="editor-actions">
+        <button class="btn btn-outline btn-sm" id="copyAllBtn">Copy all</button>
+        <button class="btn btn-outline btn-sm" id="downloadBtn">Download JSON</button>
+      </div>
+      <p class="field-hint" style="margin-top:12px">Engine: <span id="engineVersion">—</span> · Rules are shared with the API.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer"><div class="container footer-inner">
+  <span>POST BRIDGE Mini · Independent validation project</span>
+  <span><a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/docs">Docs</a></span>
+</div></footer>
+<script type="module" src="/js/app.js"></script>
+</body>
+</html>
