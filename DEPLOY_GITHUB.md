@@ -1,22 +1,18 @@
 # POST BRIDGE Mini 部署与运维
 
-## 当前部署方式
+## 当前部署方式（2026-12-06 起）
 
-Cloudflare Pages，direct-upload（直接上传），项目名 `postbridge-mini`，账号 Vizone（ID `b149672d98dcf7f176a283bf30ced352`）。
+Cloudflare Pages，**Connect to Git（连接 Git 仓库）** 模式，项目名 `postbridge-mini`，项目 ID `4bacbbe8-05a1-4ea3-8c52-f2cd5205e69e`，账号 Vizone（ID `b149672d98dcf7f176a283bf30ced352`）。源码仓库 `git@github.com:254731104/08_02_PostBridge_Mini.git`，生产分支 `main`。推送到 `main` 即自动构建部署，无需手动命令。
 
-部署命令：
+构建配置：Framework preset（框架预设）= None，Build command（构建命令）留空，Output directory（输出目录）= `/`。
 
-```bash
-export CLOUDFLARE_API_TOKEN="<部署令牌，不写入文件>"
-cd site
-./node_modules/.bin/wrangler pages deploy . --project-name=postbridge-mini --branch=main --commit-dirty=true
-```
-
-若 `site/node_modules` 不存在，可从 08_01 项目复用 wrangler：
+日常更新只需：
 
 ```bash
-cp -r "../08_01_Web3Forms_无后端表单服务/site/node_modules" ./node_modules
+git add -A && git commit -m "..." && git push origin main
 ```
+
+旧的 direct-upload（直接上传）项目已被释放，以便 Git 项目沿用同一域名。手动 `wrangler pages deploy` 只作为紧急回退手段，不再作为常规路径。
 
 ## 资源与配置
 
