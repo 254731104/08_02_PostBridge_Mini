@@ -34,7 +34,7 @@ export function adaptPost({ text, platforms, overrides = {}, options = {} }) -> 
 
 `status` 取值：`ok` / `warning` / `error`。`severity` 取值：`info` / `warning` / `error`。
 
-字数口径：默认按 Unicode 字符数；`x` 模式下每个 URL 计 23 字符；`bluesky` 模式下每个 URL 计 23 字符（近似域名口径）。`linkPolicy: 'first-comment'` 时从正文剥离 URL 并写入 `firstComment`。
+字数口径：默认按 Unicode 字符数；`x-weighted` 模式下每个 URL 计 23 字符、emoji（表情符号）与 CJK（中日韩）字符计 2，按twitter-text 权重区间实现；`url-23` 模式下每个 URL 计 23 字符（Mastodon 口径）；`graphemes` 模式按用户可见字形计数且 URL 计全文（Bluesky API 口径，官方 App 显示会缩写但 API 不缩写）。`linkPolicy: 'first-comment'` 时从正文剥离 URL 并写入 `firstComment`。
 
 ## 4. HTTP 接口
 

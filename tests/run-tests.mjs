@@ -44,6 +44,17 @@ const urlText = 'Short ' + 'https://example.com/' + 'x'.repeat(120);
 const r6 = adaptPost({ text: urlText, platforms: ['x'] });
 check('url counted as 23', r6.results[0].length < 20, String(r6.results[0].length));
 
+const rCjk = adaptPost({ text: '你好世界', platforms: ['x'] });
+check('x CJK counts as 2', rCjk.results[0].length === 8, String(rCjk.results[0].length));
+const rEmoji = adaptPost({ text: '👨‍👩‍👧‍👧', platforms: ['x'] });
+check('x emoji family counts as 2', rEmoji.results[0].length === 2, String(rEmoji.results[0].length));
+
+const longUrl = 'https://example.com/' + 'x'.repeat(40);
+const rBsky = adaptPost({ text: longUrl, platforms: ['bluesky'] });
+check('bluesky URL counted full length', rBsky.results[0].length === 60, String(rBsky.results[0].length));
+const rMasto = adaptPost({ text: longUrl, platforms: ['mastodon'] });
+check('mastodon URL counted as 23', rMasto.results[0].length === 23, String(rMasto.results[0].length));
+
 const required = [
   'index.html', 'app.html', 'docs.html', 'privacy.html', 'terms.html',
   'css/main.css', 'js/app.js', 'lib/rules.js', 'functions/api/health.js',

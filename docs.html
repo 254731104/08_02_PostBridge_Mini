@@ -37,11 +37,11 @@
 
   <h2>Rules applied</h2>
   <ul>
-    <li>X counts each URL as 23 characters and moves links to a first comment.</li>
+    <li>X counts each URL as 23 characters and weights emoji and CJK（中日韩）characters as 2; links move to a first comment.</li>
     <li>Instagram and TikTok strip links from the caption and return them as <code>firstComment</code>.</li>
-    <li>LinkedIn, Facebook, Threads, Bluesky and Mastodon keep links inline.</li>
-    <li>Over-limit text is shortened at a word boundary and marked <code>error</code>.</li>
-    <li>Hashtags above the recommended count produce a <code>warning</code>, never an automatic rewrite.</li>
+    <li>LinkedIn, Facebook and Threads keep links inline. Mastodon counts each URL as 23 characters; Bluesky counts URLs at full length through the API (unlike the official app display).</li>
+    <li>Over-limit text is shortened at a word boundary and downgraded to a <code>warning</code> with a review note.</li>
+    <li>Hashtags above the recommended count produce a <code>warning</code>, never an automatic rewrite. Instagram's cap is 5 since December 2025.</li>
   </ul>
 
   <h2>Agent tool manifest</h2>
