@@ -32,3 +32,5 @@ node tests/run-tests.mjs
 ## Deployment
 
 Direct upload to Cloudflare Pages. See `DEPLOY_GITHUB.md`.
+
+Git auto-deploy is enabled: every push to main triggers a Cloudflare Pages production deployment.
